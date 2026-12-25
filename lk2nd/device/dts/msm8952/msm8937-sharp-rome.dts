@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/dts-v1/;
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	/*
+	 * Match the identifiers in the stock S2021 DTB so that the SHARP
+	 * bootloader accepts this DTB from the appended DTB area of lk2nd.img.
+	 */
+	qcom,msm-id = <QCOM_ID_MSM8937 0x00>;
+	qcom,board-id = <0x23 0x00>;
+	qcom,pmic-id = <0x10019 0x010011 0x0 0x0>;
+
+	/* Stock bootloader compatibility; lk2nd uses /lk2nd below. */
+	model = "sharp rome";
+	compatible = "qcom,sharp-qe44", "qcom,msm8937-mtp", "qcom,msm8937", "qcom,mtp";
+};
+
+&lk2nd {
+	model = "SHARP Android One S3 (S3-SH)";
+	compatible = "sharp,rome";
+	lk2nd,dtb-files = "msm8937-sharp-rome";
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		down {
+			lk2nd,code = <KEY_VOLUMEDOWN>;
+			gpios = <&tlmm 91 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		};
+
+		up {
+			lk2nd,code = <KEY_VOLUMEUP>;
+			gpios = <&pmic_pon GPIO_PMIC_RESIN 0>;
+		};
+	};
+
+	panel {
+		compatible = "sharp,rome-panel", "lk2nd,panel";
+
+		sharp,shdisp_andy_qe_video {
+			compatible = "sharp,shdisp_andy_qe_video";
+		};
+	};
+};
