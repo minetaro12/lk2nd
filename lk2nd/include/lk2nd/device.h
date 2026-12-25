@@ -13,9 +13,11 @@ void lk2nd_device2nd_copy_atags(void *tags, const char *cmdline,
 #if WITH_LK2ND_DEVICE
 const char *const *lk2nd_device_get_dtb_hints(void);
 uint32_t lk2nd_device_get_sd_mmc_slot_num(void);
+bool lk2nd_device_sd_gpt_enabled(void);
 #else
 static inline const char *const *lk2nd_device_get_dtb_hints(void) { return NULL; };
 static inline uint32_t lk2nd_device_get_sd_mmc_slot_num(void) { return 0; };
+static inline bool lk2nd_device_sd_gpt_enabled(void) { return false; }
 #endif
 
 #endif /* LK2ND_DEVICE_H */

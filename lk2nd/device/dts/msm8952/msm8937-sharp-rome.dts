@@ -4,6 +4,7 @@
 
 #include <skeleton64.dtsi>
 #include <lk2nd.dtsi>
+#include <dt-bindings/lk2nd/regulator.h>
 
 / {
 	/*
@@ -23,6 +24,21 @@
 	model = "SHARP Android One S3 (S3-SH)";
 	compatible = "sharp,rome";
 	lk2nd,dtb-files = "msm8937-sharp-rome";
+
+	lk2nd,sd-gpt;
+
+	regulator-sd-vqmmc {
+		compatible = "regulator-ldo";
+		id = <REG_LDO12>;
+	};
+
+	regulator-sd-vcc {
+		compatible = "regulator-fixed";
+		/* PM8937 GPIO7, L5 (1.8 V), low drive strength. */
+		gpios = <&pmic 7 (GPIO_ACTIVE_HIGH | GPIO_PMIC_VIN_SEL(3) |
+				  GPIO_DRIVE_STR(1))>;
+		startup-delay-us = <20000>;
+	};
 
 	gpio-keys {
 		compatible = "gpio-keys";

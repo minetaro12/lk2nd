@@ -194,7 +194,7 @@ void target_sdc_init(void)
 
 struct mmc_device *target_get_sd_mmc(void)
 {
-	struct mmc_config_data config;
+	struct mmc_config_data config = {0};
 
 	if (dev->config.slot == 2)
 		return NULL;

@@ -33,6 +33,11 @@ uint32_t lk2nd_device_get_sd_mmc_slot_num(void)
 	return lk2nd_dev.sd_mmc_slot_number;
 }
 
+bool lk2nd_device_sd_gpt_enabled(void)
+{
+	return lk2nd_dev.sd_gpt;
+}
+
 static int find_device_node(const void *dtb)
 {
 	int lk2nd_node, node, ret;
@@ -145,6 +150,7 @@ static void parse_dtb(const void *dtb)
 		lk2nd_dev.menu_keys.select = strndup(val, len);
 
 	lk2nd_dev.sd_mmc_slot_number = sdhc_slot_get(dtb, node);
+	lk2nd_dev.sd_gpt = fdt_getprop(dtb, node, "lk2nd,sd-gpt", NULL) != NULL;
 
 	dprintf(INFO, "Detected device: %s (compatible: %s)\n",
 		lk2nd_dev.model, lk2nd_dev.compatible);

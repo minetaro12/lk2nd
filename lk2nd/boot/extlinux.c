@@ -691,8 +691,6 @@ void lk2nd_try_extlinux(const char *root)
 	if (!expand_conf(&label, root))
 		goto error;
 
-	free(data);
-
 	dprintf(SPEW, "Parsed %s\n", path);
 	dprintf(SPEW, "kernel    = %s\n", label.kernel);
 	dprintf(SPEW, "dtb       = %s\n", label.dtb);
@@ -700,7 +698,9 @@ void lk2nd_try_extlinux(const char *root)
 	dprintf(SPEW, "initramfs = %s\n", label.initramfs);
 	dprintf(SPEW, "cmdline   = %s\n", label.cmdline);
 
+	/* label.name and label.dtbdir still point into the config buffer. */
 	lk2nd_boot_label(&label);
+	free(data);
 
 	return;
 

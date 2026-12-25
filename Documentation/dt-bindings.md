@@ -227,6 +227,13 @@ This setting is only applicable to the following platforms:
 Note: For platforms where this is applicable, this property **must** be set
 in the device's lk2nd DTS for SD card boot to work.
 
+### GPT on SD cards
+
+Set `lk2nd,sd-gpt;` on the device node to scan the SD card's primary GPT
+before trying MBR. This applies to the SDHCI block driver and leaves the
+internal storage partition table unchanged. The driver supports up to 128
+entries of 128 bytes and numbers GPT partitions starting at 1.
+
 ## Additional drivers
 
 lk2nd provides a set of optional nodes, following a simple driver
@@ -322,8 +329,9 @@ and lk2nd.
 
 ### Fixed Regulator
 
-lk2nd supports the `regulator-fixed` node. This node follows upstream binding except
-that most properties are not supported. Currently only `gpios` are supported in lk2nd.
+The `regulator-fixed` driver asserts the output specified by `gpios` during
+device initialization. The optional `startup-delay-us` property sets how many
+microseconds to wait after asserting the GPIO.
 
 ```
 regulator-backlight {
@@ -332,14 +340,8 @@ regulator-backlight {
 };
 ```
 
-This driver is mainly for lk1st since no previous boot-loader is capable to
-turn on those regulator that is requied by the panel and backlight. 
-If your device panel and backlight requied some regulator to be turned on,
-you can use this driver.
-
-lk2nd doesn't implement a fully-fledged regulator subsystem. The only purpose for
-this driver is for turning on those regulator that is requied by the panel and backlight
-and the regulator behavior consistancy between lk1st and lk2nd.
+Use this driver for supplies that must be enabled before probing hardware,
+such as a panel, backlight or SD card. The output stays asserted through boot.
 
 ### LDO Regulator
 

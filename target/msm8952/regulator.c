@@ -136,6 +136,13 @@ static uint32_t ldo11[][11]=
 	},
 };
 
+static uint32_t ldo12_pm8937[] = {
+	LDOA_RES_TYPE, 12,
+	KEY_SOFTWARE_ENABLE, 4, GENERIC_ENABLE,
+	KEY_MICRO_VOLT, 4, 2950000,
+	KEY_CURRENT, 4, 22,
+};
+
 static uint32_t ldo13_pm660[][11]=
 {
 	{
@@ -226,6 +233,9 @@ void regulator_enable(uint32_t enable)
 
 	if (enable & REG_LDO11)
 		rpm_send_data(&ldo11[GENERIC_ENABLE][0], 36, RPM_REQUEST_TYPE);
+
+	if ((enable & REG_LDO12) && platform_is_msm8937())
+		rpm_send_data(ldo12_pm8937, 36, RPM_REQUEST_TYPE);
 }
 
 void regulator_disable(uint32_t enable)

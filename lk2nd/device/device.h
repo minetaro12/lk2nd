@@ -34,6 +34,7 @@ struct lk2nd_device {
 	bool single_key;
 	struct lk2nd_menu_keys menu_keys;
 	uint32_t sd_mmc_slot_number;
+	bool sd_gpt;
 
 	struct lk2nd_panel panel;
 
